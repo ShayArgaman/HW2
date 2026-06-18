@@ -1,46 +1,33 @@
 # Endless Car 🚗
 
-An endless lane-runner game for Android. Drive down a five-lane road, dodge obstacles,
-grab coins, and chase the highest score — using either on-screen buttons or by **tilting
-your phone**. Every high score is saved with the location where you earned it and shown
-on a map.
+An endless lane-runner game for Android featuring a dynamic 5-lane road, interactive obstacle dodging, and advanced score tracking based on real-world location logging. This application represents the complete implementation of Homework 2.
 
-Built in Kotlin as the HW2 evolution of the HW1 car game.
+## Features
 
-## What the app does
+- **5-Lane Road Layout:** Expanded driving environment featuring an asphalt design with explicit lane dividers.
+- **Dynamic Entities:** Randomly spawning obstacles (reduce player lives) and collectible coins (increase overall score).
+- **Real-Time HUD Elements:** Integrated indicators tracking distance traveled (odometer), collected coins, and a visual hearts display for tracking remaining lives.
+- **Audio & Haptic Feedback:** Distinct sound effects playing instantly upon coin collection or crashes, paired with immediate device vibration during collisions.
+- **Three Selectable Game Modes:**
+  - **Buttons – Slow Mode:** Manual steering via on-screen arrows with a relaxed game loop speed.
+  - **Buttons – Fast Mode:** Manual steering with an accelerated, high-speed game loop.
+  - **Sensor Mode:** Hands-free steering using the device's accelerometer (tilt left/right to steer), including dynamic acceleration/deceleration by tilting the device forward and backward.
 
-- **Five-lane road** with obstacles and collectible **coins** falling toward you.
-- Hit an **obstacle** → lose a life (crash sound + vibration). Grab a **coin** → earn points (coin sound).
-- A live **odometer** and **coin counter** track your run; your final score is distance + coins.
-- **Three ways to play**, chosen from the main menu:
-  - **Buttons – Slow** and **Buttons – Fast** (two speeds, on-screen arrows)
-  - **Sensors** – tilt left/right to steer, and tilt **forward/back to control the speed** (bonus)
-- **High Scores screen** showing your **top 10** runs, each with a name, date, and location.
-- Tap any score to see **exactly where on the map** it was achieved.
+## Application Screens
 
-## Screens
+### 1. Main Menu
+The entry point of the application. It allows players to seamlessly choose between the three available control modes (Buttons Slow, Buttons Fast, or Sensors) or navigate directly to the global leaderboard.
 
-1. **Menu** – the entry point; pick a game mode or open the high scores.
-2. **Game** – the road, your car, lives, and the live distance/coin counters.
-3. **High Scores** – two parts on one screen: a scrollable **top-10 list** and a **Google Map**.
-   Selecting a score recenters the map and drops a marker on its location.
+### 2. Game Screen
+The primary gameplay arena containing the 5-lane highway, active scrolling elements (obstacles/coins), the controllable vehicle, and the live heads-up display (HUD).
 
-## How we built it
+### 3. High Scores Dashboard
+A unified, split-screen layout presenting high-score achievements through two interconnected views:
+- **Top 10 Leaderboard:** A scrollable list tracking the top 10 highest scores recorded since the app was installed, showing the player's name, score, and timestamp.
+- **Geographic Location Map:** An interactive embedded map. Selecting any high score from the leaderboard instantly focuses the map view onto the exact geographic coordinates where that specific run was completed.
 
-- **No Canvas / no pixel drawing.** The road is a grid of regular `ImageView`s; cars,
-  obstacles, and coins "move" purely by switching view visibility — exactly the HW1 approach,
-  expanded to 5 lanes and a longer road.
-- **Sensors:** an accelerometer listener turns left/right tilt into steering and forward/back
-  tilt into game speed.
-- **Sound:** crash and coin effects play through `SoundPool`.
-- **High scores:** the screen is built from **two fragments** (a `RecyclerView` list and a Google
-  Map) that talk to each other through a callback.
-- **Saving scores:** the top 10 are stored locally with `SharedPreferences`, and each score's GPS
-  location is captured with `FusedLocationProviderClient` (with runtime permission handling).
+## Setup & Execution
 
-## Running it
-
-1. Open the project in Android Studio and let Gradle sync.
-2. *(For the map only)* paste a **Maps SDK for Android** API key into
-   `app/src/main/res/values/google_maps_api.xml`. The high-score list works without one.
-3. Run on a device or emulator. Sensor mode and GPS work best on a **real device**.
+1. Open the project in Android Studio and perform a standard Gradle sync.
+2. Provide a valid Google Maps API key in the `Maps_api.xml` file to enable full map rendering.
+3. Run the application on an Android device or emulator. *Note: Sensor mode and GPS tracking features are best experienced on a physical device.*
