@@ -29,5 +29,4 @@ A unified, split-screen layout presenting high-score achievements through two in
 ## Setup & Execution
 
 1. Open the project in Android Studio and perform a standard Gradle sync.
-2. Provide a valid Google Maps API key in the `Maps_api.xml` file to enable full map rendering.
-3. Run the application on an Android device or emulator. *Note: Sensor mode and GPS tracking features are best experienced on a physical device.*
+2. Run the application on an Android device or emulator.
