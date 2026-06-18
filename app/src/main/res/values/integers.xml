@@ -1,0 +1,27 @@
+<resources>
+    <integer name="initial_lives">3</integer>
+
+    <!-- Five-lane, longer-road grid -->
+    <integer name="lane_count">5</integer>
+    <integer name="row_count">8</integer>
+    <integer name="center_lane_index">2</integer>
+
+    <!-- Button-mode loop intervals (milliseconds per tick) -->
+    <integer name="game_speed_slow_ms">700</integer>
+    <integer name="game_speed_fast_ms">350</integer>
+
+    <!-- Sensor-mode loop interval and the pitch-controlled bounds (bonus feature) -->
+    <integer name="sensor_base_speed_ms">500</integer>
+    <integer name="sensor_min_speed_ms">200</integer>
+    <integer name="sensor_max_speed_ms">850</integer>
+
+    <!-- Scoring -->
+    <integer name="distance_per_tick">10</integer>
+    <integer name="coin_score_value">50</integer>
+
+    <!-- Per-tick spawn chances (percent). The remainder leaves the row empty. -->
+    <integer name="spawn_obstacle_percent">45</integer>
+    <integer name="spawn_coin_percent">20</integer>
+
+    <integer name="max_high_scores">10</integer>
+</resources>

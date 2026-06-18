@@ -1,0 +1,32 @@
+<resources>
+    <dimen name="zero_dp">0dp</dimen>
+    <dimen name="default_margin">16dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- Game elements (sized down to fit five lanes) -->
+    <dimen name="game_element_size">48dp</dimen>
+    <dimen name="car_size">56dp</dimen>
+    <dimen name="heart_size">36dp</dimen>
+
+    <!-- Road lane markings -->
+    <dimen name="lane_edge_width">5dp</dimen>
+    <dimen name="lane_divider_width">2dp</dimen>
+
+    <!-- HUD text -->
+    <dimen name="hud_text_size">18sp</dimen>
+
+    <!-- Menu -->
+    <dimen name="menu_title_text_size">34sp</dimen>
+    <dimen name="menu_button_margin">10dp</dimen>
+    <dimen name="menu_button_padding">14dp</dimen>
+    <dimen name="menu_content_margin">24dp</dimen>
+
+    <!-- High scores -->
+    <dimen name="score_title_text_size">22sp</dimen>
+    <dimen name="score_rank_text_size">20sp</dimen>
+    <dimen name="score_name_text_size">18sp</dimen>
+    <dimen name="score_detail_text_size">13sp</dimen>
+    <dimen name="score_item_padding">12dp</dimen>
+    <dimen name="score_item_elevation">2dp</dimen>
+    <dimen name="score_item_radius">10dp</dimen>
+</resources>

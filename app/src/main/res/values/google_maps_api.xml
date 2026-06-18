@@ -1,0 +1,8 @@
+<resources>
+    <!--
+      Replace the placeholder below with a real "Maps SDK for Android" API key.
+      Get one at https://console.cloud.google.com/ (APIs & Services > Credentials).
+      The list of high scores works without a key; only the map view needs it.
+    -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyB4XiKIhBak285po4QTy_7yV84xEngRwpA</string>
+</resources>

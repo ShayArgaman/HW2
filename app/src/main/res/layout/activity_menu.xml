@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/menu_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_margin="@dimen/menu_content_margin"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="@dimen/car_size"
+            android:layout_height="@dimen/car_size"
+            android:layout_marginBottom="@dimen/menu_button_margin"
+            android:src="@drawable/car"
+            android:contentDescription="@string/cd_car"
+            app:tint="@color/menu_text" />
+
+        <TextView
+            android:id="@+id/menu_LBL_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_title"
+            android:textColor="@color/menu_text"
+            android:textSize="@dimen/menu_title_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/menu_LBL_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/menu_content_margin"
+            android:text="@string/menu_subtitle"
+            android:textColor="@color/menu_text" />
+
+        <Button
+            android:id="@+id/menu_BTN_slow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/menu_button_margin"
+            android:padding="@dimen/menu_button_padding"
+            android:backgroundTint="@color/menu_button"
+            android:textColor="@color/menu_text"
+            android:text="@string/menu_buttons_slow" />
+
+        <Button
+            android:id="@+id/menu_BTN_fast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/menu_button_margin"
+            android:padding="@dimen/menu_button_padding"
+            android:backgroundTint="@color/menu_button"
+            android:textColor="@color/menu_text"
+            android:text="@string/menu_buttons_fast" />
+
+        <Button
+            android:id="@+id/menu_BTN_sensors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/menu_button_margin"
+            android:padding="@dimen/menu_button_padding"
+            android:backgroundTint="@color/menu_button"
+            android:textColor="@color/menu_text"
+            android:text="@string/menu_sensors" />
+
+        <Button
+            android:id="@+id/menu_BTN_high_scores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/menu_button_margin"
+            android:padding="@dimen/menu_button_padding"
+            android:backgroundTint="@color/heart_color"
+            android:textColor="@color/menu_text"
+            android:text="@string/menu_high_scores" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Top-down car body centered inside the safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,30 q10,-4 20,0 q5,2 5,10 l0,28 q0,8 -5,10 q-10,4 -20,0 q-5,-2 -5,-10 l0,-28 q0,-8 5,-10 z" />
+    <!-- Windshield -->
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M47,36 q7,-3 14,0 l-2,9 q-5,-2 -10,0 z" />
+    <!-- Rear window -->
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M45,70 q9,3 18,0 l-2,-8 q-7,2 -14,0 z" />
+    <!-- Roof line -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M46,49h16v12h-16z" />
+</vector>

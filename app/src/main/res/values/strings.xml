@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Endless Car</string>
+
+    <!-- Game -->
+    <string name="crash">BOOM!</string>
+    <string name="game_over">GAME OVER</string>
+    <string name="hud_distance">Distance: %1$d</string>
+    <string name="hud_coins">Coins: %1$d</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_car">Player car</string>
+    <string name="cd_obstacle">Obstacle</string>
+    <string name="cd_coin">Coin</string>
+    <string name="cd_heart">Life</string>
+    <string name="cd_move_left">Move left</string>
+    <string name="cd_move_right">Move right</string>
+
+    <!-- Menu -->
+    <string name="menu_title">Endless Car</string>
+    <string name="menu_subtitle">Choose how you want to drive</string>
+    <string name="menu_buttons_slow">Buttons — Slow</string>
+    <string name="menu_buttons_fast">Buttons — Fast</string>
+    <string name="menu_sensors">Sensors — Tilt to steer</string>
+    <string name="menu_high_scores">High Scores</string>
+    <string name="sensor_unavailable">No accelerometer found — using buttons</string>
+
+    <!-- Game over / high score -->
+    <string name="final_score">Score: %1$d</string>
+    <string name="game_over_message">You drove %1$d and collected %2$d coins.\nFinal score: %3$d</string>
+    <string name="new_high_score_title">New High Score!</string>
+    <string name="enter_name_hint">Enter your name</string>
+    <string name="default_player_name">Player</string>
+    <string name="action_save">Save</string>
+    <string name="action_play_again">Play Again</string>
+    <string name="action_main_menu">Main Menu</string>
+
+    <!-- High scores screen -->
+    <string name="scores_list_title">Top 10 Scores</string>
+    <string name="scores_empty">No scores yet. Play a game!</string>
+    <string name="score_rank_format">%1$d.</string>
+    <string name="score_value_format">%1$d pts</string>
+    <string name="score_detail_format">%1$s · %2$s</string>
+    <string name="map_marker_title_format">%1$s — %2$d pts</string>
+
+    <!-- Location -->
+    <string name="location_unavailable">Location unavailable for this score</string>
+    <string name="location_permission_rationale">Location is used to remember where you set a high score.</string>
+</resources>

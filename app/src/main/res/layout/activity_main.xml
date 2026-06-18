@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/road_background">
+
+    <!-- HUD: odometer / coins on the left, lives on the right -->
+    <LinearLayout
+        android:id="@+id/main_LAY_hud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/default_margin"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="@dimen/zero_dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/main_LBL_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/hud_text"
+                android:textSize="@dimen/hud_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/main_LBL_coins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/coin_gold"
+                android:textSize="@dimen/hud_text_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_hearts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <ImageView android:id="@+id/main_IMG_heart0" android:layout_width="@dimen/heart_size" android:layout_height="@dimen/heart_size" android:contentDescription="@string/cd_heart" android:src="@drawable/heart" />
+        <ImageView android:id="@+id/main_IMG_heart1" android:layout_width="@dimen/heart_size" android:layout_height="@dimen/heart_size" android:contentDescription="@string/cd_heart" android:src="@drawable/heart" />
+        <ImageView android:id="@+id/main_IMG_heart2" android:layout_width="@dimen/heart_size" android:layout_height="@dimen/heart_size" android:contentDescription="@string/cd_heart" android:src="@drawable/heart" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Game lanes separated by yellow road edges and white lane markers -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero_dp"
+        android:orientation="horizontal"
+        android:weightSum="5"
+        app:layout_constraintTop_toBottomOf="@id/main_LAY_hud"
+        app:layout_constraintBottom_toTopOf="@id/main_FAB_left">
+
+        <View android:layout_width="@dimen/lane_edge_width" android:layout_height="match_parent" android:background="@color/lane_edge_yellow" />
+
+        <!-- Lane 0 -->
+        <LinearLayout android:layout_width="@dimen/zero_dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:weightSum="9">
+            <ImageView android:id="@+id/main_IMG_cell_0_0" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_1" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_2" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_3" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_4" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_5" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_6" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_0_7" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_car0" android:layout_width="@dimen/car_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_car" android:src="@drawable/car" />
+        </LinearLayout>
+
+        <View android:layout_width="@dimen/lane_divider_width" android:layout_height="match_parent" android:background="@color/lane_line" />
+
+        <!-- Lane 1 -->
+        <LinearLayout android:layout_width="@dimen/zero_dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:weightSum="9">
+            <ImageView android:id="@+id/main_IMG_cell_1_0" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_1" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_2" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_3" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_4" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_5" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_6" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_1_7" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_car1" android:layout_width="@dimen/car_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_car" android:src="@drawable/car" />
+        </LinearLayout>
+
+        <View android:layout_width="@dimen/lane_divider_width" android:layout_height="match_parent" android:background="@color/lane_line" />
+
+        <!-- Lane 2 -->
+        <LinearLayout android:layout_width="@dimen/zero_dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:weightSum="9">
+            <ImageView android:id="@+id/main_IMG_cell_2_0" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_1" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_2" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_3" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_4" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_5" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_6" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_2_7" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_car2" android:layout_width="@dimen/car_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="visible" android:contentDescription="@string/cd_car" android:src="@drawable/car" />
+        </LinearLayout>
+
+        <View android:layout_width="@dimen/lane_divider_width" android:layout_height="match_parent" android:background="@color/lane_line" />
+
+        <!-- Lane 3 -->
+        <LinearLayout android:layout_width="@dimen/zero_dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:weightSum="9">
+            <ImageView android:id="@+id/main_IMG_cell_3_0" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_1" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_2" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_3" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_4" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_5" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_6" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_3_7" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_car3" android:layout_width="@dimen/car_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_car" android:src="@drawable/car" />
+        </LinearLayout>
+
+        <View android:layout_width="@dimen/lane_divider_width" android:layout_height="match_parent" android:background="@color/lane_line" />
+
+        <!-- Lane 4 -->
+        <LinearLayout android:layout_width="@dimen/zero_dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:weightSum="9">
+            <ImageView android:id="@+id/main_IMG_cell_4_0" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_1" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_2" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_3" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_4" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_5" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_6" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_cell_4_7" android:layout_width="@dimen/game_element_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_obstacle" android:src="@drawable/stone" />
+            <ImageView android:id="@+id/main_IMG_car4" android:layout_width="@dimen/car_size" android:layout_height="@dimen/zero_dp" android:layout_weight="1" android:visibility="invisible" android:contentDescription="@string/cd_car" android:src="@drawable/car" />
+        </LinearLayout>
+
+        <View android:layout_width="@dimen/lane_edge_width" android:layout_height="match_parent" android:background="@color/lane_edge_yellow" />
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_FAB_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/fab_margin"
+        android:contentDescription="@string/cd_move_left"
+        app:srcCompat="@android:drawable/ic_media_previous"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_FAB_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/fab_margin"
+        android:contentDescription="@string/cd_move_right"
+        app:srcCompat="@android:drawable/ic_media_next"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
